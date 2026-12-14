@@ -1,0 +1,31 @@
+Memory App – Testübersicht
+Version: 0.2.0
+Stand: 14.12.2026
+
+Lokale Funktionstests
+---------------------
+PASS  Installation der npm-Abhängigkeiten
+PASS  Start des Vite-Entwicklungsservers (6.4.6)
+PASS  Aufruf der Startseite und Navigation zu den Einstellungen
+PASS  Darstellung der Code-Vibes-Grafiken und des 4×4-Spielfelds
+PASS  Aufdecken einer Karte
+PASS  Paarerkennung und Punktevergabe
+PASS  Offene Karten bei einem passenden Paar
+PASS  Verdecken eines falschen Paars
+PASS  Automatischer Spielerwechsel bei einem falschen Paar
+
+Offene Prüfungen
+----------------
+- Beide Themes und sämtliche Spielfeldgrößen vollständig lokal prüfen
+- Exit-Dialog, vollständiger Spieldurchlauf und Ergebnisanzeige prüfen
+- Responsive Darstellung im Hoch- und Querformat prüfen
+- Abschließender Abgleich mit Figma und den Coding Conventions
+- TypeScript-Prüfung und Vite-Produktionsbuild im lokalen Projekt
+- Deployment und Funktionstest der veröffentlichten Anwendung
+
+Technischer Hinweis
+-------------------
+Das native Rollup-Modul wurde lokal durch Windows Application Control
+blockiert. Der Vite-Server konnte nach Umstellung auf @rollup/wasm-node
+und erneuter Installation der Abhängigkeiten gestartet werden.
+Smart App Control bleibt aktiviert.
