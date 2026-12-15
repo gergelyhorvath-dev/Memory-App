@@ -1,18 +1,4 @@
-Memory App – Grafikressourcen
+Grafiken der Memory App
 
-Quelle: Figma-Designvorlage des Memory-Projekts
-Format: SVG
-Anzahl: 45 Dateien
-
-code/  18 Kartenmotive, back.svg und preview.svg
-food/  18 Kartenmotive, back.svg und preview.svg
-
-Gemeinsame Ressourcen:
-- controller-background.svg
-- controller-icon.svg
-- theme-icon.svg
-- player-icon.svg
-- board-icon.svg
-
-Die Originalgrafik des Play-Buttons ist als Designressource enthalten.
-Der interaktive Button wird mit HTML, SCSS und SVG umgesetzt.
+code/ und food/: jeweils 18 Kartenmotive, eine Kartenrückseite und ein Vorschaubild.
+Die übrigen SVG-Dateien enthalten Icons für Startseite, Einstellungen und Spielanzeige. Die Controller-Grafik für den Play-Button wurde aus dem vorhandenen SVG-Code ausgelagert. Das Spieler-Icon wird in der Spielanzeige über CSS in der jeweiligen Spielerfarbe dargestellt.

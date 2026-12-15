@@ -1,31 +1,23 @@
 Memory App – Testübersicht
-Version: 0.2.0
-Stand: 14.12.2026
+Stand: 15.12.2026
 
-Lokale Funktionstests
----------------------
-PASS  Installation der npm-Abhängigkeiten
-PASS  Start des Vite-Entwicklungsservers (6.4.6)
-PASS  Aufruf der Startseite und Navigation zu den Einstellungen
-PASS  Darstellung der Code-Vibes-Grafiken und des 4×4-Spielfelds
-PASS  Aufdecken einer Karte
-PASS  Paarerkennung und Punktevergabe
-PASS  Offene Karten bei einem passenden Paar
-PASS  Verdecken eines falschen Paars
-PASS  Automatischer Spielerwechsel bei einem falschen Paar
+Automatisierte Prüfung:
+- TypeScript-Typprüfung (tsc --noEmit): bestanden.
+- Browserprüfung in Chromium mit aus dem Quellcode erzeugtem Test-HTML und eingebetteten SVG-Grafiken:
+  - Code Vibes und Food, jeweils 16, 24 und 36 Karten: bestanden.
+  - Laden der Kartengrafiken: bestanden.
+  - Start erst nach Auswahl aller Einstellungen: geprüft (initial deaktiviert).
+  - Exit-Dialog, Rückkehr zur Partie und Abbruch: bestanden.
+  - Falsches Paar, Karten verdecken und Spielerwechsel: bestanden.
+  - Richtiges Paar, Punktestand und erneuter Zug: bestanden.
+  - Vollständige 16-Karten-Partie, Gewinneranzeige und Rückkehr zu den Einstellungen: bestanden.
+  - Food mit 36 Karten bei 390 px Breite: kein horizontaler Überlauf in Spiel- oder Einstellungsansicht.
 
-Offene Prüfungen
-----------------
-- Beide Themes und sämtliche Spielfeldgrößen vollständig lokal prüfen
-- Exit-Dialog, vollständiger Spieldurchlauf und Ergebnisanzeige prüfen
-- Responsive Darstellung im Hoch- und Querformat prüfen
-- Abschließender Abgleich mit Figma und den Coding Conventions
-- TypeScript-Prüfung und Vite-Produktionsbuild im lokalen Projekt
-- Deployment und Funktionstest der veröffentlichten Anwendung
+Offene Prüfungen:
+- Produktionsbuild mit Vite und Vorschau des Builds.
+- Vollständige Geräte-, Browser- und Tastaturtests einschließlich Unentschieden.
+- Detailabgleich der Ergebnisansicht und Spieloberfläche mit Figma.
+- Vollständige Prüfung der Coding Conventions.
+- Deployment und Prüfung auf Vercel.
 
-Technischer Hinweis
--------------------
-Das native Rollup-Modul wurde lokal durch Windows Application Control
-blockiert. Der Vite-Server konnte nach Umstellung auf @rollup/wasm-node
-und erneuter Installation der Abhängigkeiten gestartet werden.
-Smart App Control bleibt aktiviert.
+Der Browsertest verwendet eine separate Testdarstellung; er ersetzt keinen Vite-Produktionsbuild.
