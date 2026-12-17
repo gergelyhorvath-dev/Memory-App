@@ -1,7 +1,7 @@
 import './styles.scss';
 import { MemoryGame } from './game';
 import { themes } from './themes';
-import type { BoardSize, MemoryCard, Motif, Screen, Settings } from './types';
+import type { BoardSize, MemoryCard, Motif, Player, Screen, Settings } from './types';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const settings: Settings = { theme: 'code', firstPlayer: 'blue', size: 16 };
@@ -72,7 +72,11 @@ function settingsMarkup(): string {
     <fieldset><legend><img src="./assets/player-icon.svg" alt=""/>Choose player</legend><div class="options">${option('blue', 'Blue', chosen.player && settings.firstPlayer === 'blue', 'player')}${option('orange', 'Orange', chosen.player && settings.firstPlayer === 'orange', 'player')}</div></fieldset>
     <fieldset><legend><img src="./assets/board-icon.svg" alt=""/>Board size</legend><div class="options">${([16, 24, 36] as BoardSize[]).map((size) => option(String(size), `${size} cards`, chosen.size && size === settings.size, 'size')).join('')}</div></fieldset></div>
     <div class="settings-right"><img class="theme-preview" src="./assets/${theme.id}/preview.svg" alt="${theme.name} preview"/>
-    <div class="selection-summary" aria-live="polite"><span>${chosen.theme ? theme.name : 'Game theme'}</span><i aria-hidden="true"></i><span>${chosen.player ? (settings.firstPlayer === 'blue' ? 'Blue Player' : 'Orange Player') : 'Player'}</span><i aria-hidden="true"></i><span>${chosen.size ? `${settings.size} cards` : 'Board size'}</span><button class="primary start-button" data-action="start" ${ready ? '' : 'disabled'}><span aria-hidden="true">▣</span> Start</button></div></div></div></div></section>`;
+    <div class="selection-summary" aria-live="polite"><span>${chosen.theme ? theme.name : 'Game theme'}</span><i aria-hidden="true"></i><span>${chosen.player ? (settings.firstPlayer === 'blue' ? 'Blue Player' : 'Orange Player') : 'Player'}</span><i aria-hidden="true"></i><span>${chosen.size ? `${settings.size} cards` : 'Board size'}</span><button class="primary start-button" data-action="start" ${ready ? '' : 'disabled'}>
+    <img class="start-icon" src="./assets/start-icon.svg" alt="">
+    <img class="start-icon-hover" src="./assets/start-icon-hover.svg" alt="">
+    <span>Start</span>
+    </button></div></div></div></div></section>`;
 }
 
 /**
@@ -118,12 +122,11 @@ function gameMarkup(): string {
         ${game.cards.map(cardMarkup).join('')}
       </div>
       <p class="game-hint" id="game-hint" aria-live="polite">Choose a card to begin.</p>
-      <dialog id="exit-dialog">
-        <h2>Exit game?</h2>
-        <p>Your current progress will be lost.</p>
+      <dialog id="exit-dialog" aria-labelledby="exit-title">
+        <h2 id="exit-title">Are you sure you want to quit the game?</h2>
         <div class="dialog-actions">
-          <button class="primary" data-action="resume" autofocus>Back to game</button>
-          <button class="outline" data-action="confirm-exit">Exit game</button>
+          <button class="dialog-back" data-action="resume" autofocus>${settings.theme === 'food' ? 'No, back to game' : 'Back to game'}</button>
+          <button class="dialog-exit" data-action="confirm-exit">Exit game</button>
         </div>
       </dialog>
     </section>`;
@@ -200,16 +203,61 @@ function showGameOver(): void {
   endTimer = window.setTimeout(() => { if (screen === 'gameover') navigate('result'); }, 1300);
 }
 
+/** Returns the final score using the selected theme's player symbols. */
+function finalScoreMarkup(): string {
+  if (!game) return '';
+  const food = settings.theme === 'food';
+  const players: Player[] = food ? ['orange', 'blue'] : ['blue', 'orange'];
+  return `<div class="final-scores" aria-label="Final score">${players.map((player) => {
+    const name = player === 'blue' ? 'Blue' : 'Orange';
+    return `<span class="final-score ${player}"><span class="result-player-symbol" aria-hidden="true"></span><span class="${food ? 'sr-only' : 'score-name'}">${name}</span><strong>${game!.scores[player]}</strong></span>`;
+  }).join('')}</div>`;
+}
+
+/** Returns the short game-over screen with the final points. */
+function gameOverMarkup(): string {
+  const title = settings.theme === 'food'
+    ? 'GAME OVER'
+    : '<img src="./assets/code-game-over.svg" alt="Game over">';
+  return `<section class="screen result game-over">
+    <div class="result-content">
+      <h1 class="game-over-title" tabindex="-1">${title}</h1>
+      <div class="final-score-group"><p>Final score</p>${finalScoreMarkup()}</div>
+    </div>
+  </section>`;
+}
+
 /**
- * Creates the game-over or final winner screen.
- * @param intermediate - Whether to show the short game-over screen.
- * @returns The result screen markup.
+ * Returns the winner or draw screen for the selected theme.
+ * @param winner - Winning player or draw.
  */
+function winnerMarkup(winner: Player | 'draw'): string {
+  const food = settings.theme === 'food';
+  const draw = winner === 'draw';
+  const name = winner === 'blue' ? 'Blue Player' : 'Orange Player';
+  const title = draw
+    ? (food ? 'DRAW' : '<img src="./assets/code-draw-title.svg" alt="Draw">')
+    : (food ? name : name.toUpperCase());
+  const graphic = draw ? `${settings.theme}-draw.svg` : `${food ? 'food-' : ''}winner-${winner}.svg`;
+  const confetti = !food && !draw ? '<img class="result-confetti" src="./assets/Confetti.svg" alt="">' : '';
+  return `<section class="screen result ${draw ? 'draw-result' : 'winner-result'}">
+    ${confetti}
+    <div class="result-content">
+      <div class="result-heading">
+        <p>${draw ? 'It’s a' : 'The winner is'}</p>
+        <h1 class="${winner}" tabindex="-1">${title}</h1>
+      </div>
+      <div class="result-figure"><img src="./assets/${graphic}" alt=""></div>
+      <button class="result-home" data-action="home">${food ? 'home' : 'Back to start'}</button>
+      <p class="sr-only">Final score: Blue ${game!.scores.blue}, Orange ${game!.scores.orange}.</p>
+    </div>
+  </section>`;
+}
+
+/** @returns Markup for the current result stage. */
 function resultMarkup(intermediate: boolean): string {
   if (!game) return '';
-  const winner = game.winner();
-  const title = intermediate ? 'Game over' : winner === 'draw' ? 'It’s a draw!' : `${winner === 'blue' ? 'Blue' : 'Orange'} wins!`;
-  return `<section class="screen result"><div class="wordmark">MEMORY<span>.</span></div><div class="result-content"><div class="trophy" aria-hidden="true">${intermediate ? '✦' : '🏆'}</div><div class="eyebrow">ALL PAIRS FOUND</div><h1 tabindex="-1" class="${intermediate ? '' : winner}">${title}</h1><div class="final-scores"><div class="score blue"><span>Blue</span><strong>${game.scores.blue}</strong></div><div class="score orange"><span>Orange</span><strong>${game.scores.orange}</strong></div></div>${intermediate ? '<button class="outline" data-action="result">Show result</button>' : '<button class="primary" data-action="settings">Home <span aria-hidden="true">↗</span></button>'}</div></section>`;
+  return intermediate ? gameOverMarkup() : winnerMarkup(game.winner());
 }
 
 /** Returns to settings and discards the active game. */
@@ -262,7 +310,6 @@ function handleClick(event: MouseEvent): void {
     case 'exit': app.querySelector<HTMLDialogElement>('dialog')?.showModal(); break;
     case 'resume': resumeGame(); break;
     case 'confirm-exit': leaveGame(); break;
-    case 'result': window.clearTimeout(endTimer); navigate('result'); break;
   }
 }
 

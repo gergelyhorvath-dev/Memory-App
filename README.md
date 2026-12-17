@@ -1,6 +1,6 @@
 # Memory App
 
-Developer Akademie · Modul 14 · Entwicklungsstand: 15.12.2026
+Developer Akademie · Modul 14 · Entwicklungsstand: 17.12.2026
 
 Memory-Spiel für zwei lokale Spieler mit HTML, TypeScript, SCSS und Vite. Das Design orientiert sich an der Figma-Vorlage. Die Implementierung verwendet die Themes Code Vibes und Food sowie KI-Unterstützung im Rahmen der Projektvorgaben.
 
@@ -10,7 +10,7 @@ Memory-Spiel für zwei lokale Spieler mit HTML, TypeScript, SCSS und Vite. Das D
 - 16, 24 oder 36 Karten (4 × 4, 4 × 6, 6 × 6)
 - Zufällige Kartenanordnung, Paarerkennung und Flip-Animation
 - Punktestand, Anzeige des aktiven Spielers und Spielerwechsel
-- Abbruchdialog, Ergebnisanzeige und Rückkehr zu den Spieleinstellungen
+- Theme-spezifischer Abbruchdialog, Game-over-Punktestand, Gewinner- und Unentschieden-Anzeige sowie Rückkehr zur Startseite
 - Responsive Darstellung mit angepasster Kartenanordnung bei geringer Bildschirmbreite
 
 ## Entwicklung
@@ -33,12 +33,12 @@ npm run build
 npm run preview
 ```
 
-Der Produktionsbuild führt die TypeScript-Typprüfung durch und erzeugt die Dateien für die Veröffentlichung im Ordner `dist/`. `npm run preview` startet einen lokalen Server für den Build.
+Der Produktionsbuild führt die TypeScript-Typprüfung durch und erzeugt die Dateien für die Veröffentlichung im Ordner `dist/`. Vite verwendet `--base=./`, damit die Anwendung auch in einem Unterordner des FTP-Servers funktioniert. `npm run preview` startet einen lokalen Server für den Build.
 
 ## Projektstruktur
 
 ```text
-public/assets/    Grafiken, Kartenmotive und Theme-Vorschaubilder
+public/assets/    Grafiken, Kartenmotive, Ergebnisgrafiken und Favicon
 src/main.ts       Benutzeroberfläche, Navigation und Ereignisbehandlung
 src/game.ts       Spiellogik und Spielzustand
 src/types.ts      Typen und Interfaces
@@ -60,8 +60,12 @@ Nach dem letzten Paar erscheint die Ergebnisanzeige. Bei gleicher Punktzahl ende
 
 ## Deployment
 
-Vercel: Framework Vite, Install Command `npm install`, Build Command `npm run build`, Output Directory `dist`.
+Nach erfolgreichem Produktionsbuild wird der vollständige Inhalt des Ordners `dist/` in das vorgesehene Projektverzeichnis auf dem FTP-Server der Developer Akademie übertragen. Die veröffentlichte URL verweist auf dieses Verzeichnis mit der Datei `index.html`. Quellcode, `node_modules/` und lokale ZIP-Archive werden nicht auf den Webserver übertragen.
+
+## Design und Schriften
+
+Die Exit-Dialoge sowie Game-over-, Gewinner- und Unentschieden-Ansichten verwenden die beiden Figma-Themes. Die SVG-Exporte für Start-Icons, Spielfiguren, Waagen, Konfetti und die vektorisierten Code-Vibes-Schriftzüge werden eingebunden. Die Schriften Red Rose, Klee One und Delius Unicase werden über Google Fonts geladen; bei nicht verfügbarem Netzwerk greifen lokale Ersatzschriften. Die Figma-Maße werden für kleinere Bildschirme angepasst. Nicht ausdrücklich ausgelesene Abstände und Hover-Zustände wurden anhand der Referenzansichten angenähert.
 
 ## Entwicklungsstand
 
-Startseite, Einstellungen, Spielfeld und beide Kartenthemes sind implementiert. Die Spielleiste enthält den Punktestand beider Spieler, den aktuellen Spieler und die Abbruchfunktion. Die Ergebnisansicht ist funktional vorhanden; die originalen Figma-Ergebnisgrafiken und der genaue Designabgleich stehen noch aus. Weitere Geräte- und Browsertests, die vollständige Prüfung der Coding Conventions sowie der Produktionsbuild und die Veröffentlichung sind noch offen. Einzelheiten zum Teststand enthält `TESTBERICHT.txt`.
+Startseite, Einstellungen, Spielfeld, beide Kartenthemes und die überarbeiteten Ergebnisansichten sind implementiert. Die Spiellogik blieb bei der Designkorrektur unverändert. Die TypeScript-Prüfung und funktionale Chromium-Tests mit einer separaten Testdarstellung waren erfolgreich. Der aktuelle Vite-Produktionsbuild, die Überprüfung der extern geladenen Schriften und das FTP-Deployment stehen noch aus. Einzelheiten zum Teststand enthält `TESTBERICHT.txt`.

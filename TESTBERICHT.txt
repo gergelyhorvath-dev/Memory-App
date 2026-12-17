@@ -1,23 +1,36 @@
 Memory App – Testübersicht
-Stand: 15.12.2026
+Stand: 17.12.2026
 
-Automatisierte Prüfung:
-- TypeScript-Typprüfung (tsc --noEmit): bestanden.
-- Browserprüfung in Chromium mit aus dem Quellcode erzeugtem Test-HTML und eingebetteten SVG-Grafiken:
-  - Code Vibes und Food, jeweils 16, 24 und 36 Karten: bestanden.
-  - Laden der Kartengrafiken: bestanden.
-  - Start erst nach Auswahl aller Einstellungen: geprüft (initial deaktiviert).
-  - Exit-Dialog, Rückkehr zur Partie und Abbruch: bestanden.
-  - Falsches Paar, Karten verdecken und Spielerwechsel: bestanden.
-  - Richtiges Paar, Punktestand und erneuter Zug: bestanden.
-  - Vollständige 16-Karten-Partie, Gewinneranzeige und Rückkehr zu den Einstellungen: bestanden.
-  - Food mit 36 Karten bei 390 px Breite: kein horizontaler Überlauf in Spiel- oder Einstellungsansicht.
+Geprüfter Stand: korrigierte Quellcodedateien vom 17.12.2026.
 
-Offene Prüfungen:
-- Produktionsbuild mit Vite und Vorschau des Builds.
-- Vollständige Geräte-, Browser- und Tastaturtests einschließlich Unentschieden.
-- Detailabgleich der Ergebnisansicht und Spieloberfläche mit Figma.
-- Vollständige Prüfung der Coding Conventions.
-- Deployment und Prüfung auf Vercel.
+Erfolgreiche Prüfungen:
+- TypeScript-Typprüfung mit lokal vorhandenem tsc --noEmit.
+- Chromium: Code Vibes und Food, jeweils 16, 24 und 36 Karten.
+- Alle Einstellungen erforderlich; Start-Button zunächst deaktiviert.
+- Normales und geneigtes Start-Icon bei Maus-Hover.
+- Exit-Dialoge: Öffnen, richtige Hintergrundfarbe, Hover ohne Größenänderung,
+  Zurück zum Spiel, Escape und Abbruch zur Einstellungsseite.
+- Vollständige 16-Karten-Runden: je Theme Sieg Blau, Sieg Orange und 4:4-DRAW.
+- Spielerwechsel bei falschem Paar und korrekte dynamische Endpunktestände.
+- Automatische Game-over-/Ergebnisnavigation, geladene Ergebnisgrafiken,
+  Rückkehr zur Startseite.
+- Desktop 1366 x 768: kein horizontaler oder vertikaler Überlauf bei allen
+  drei Spielfeldgrößen und allen sechs endgültigen Ergebniszuständen.
+- Mobile 390 x 844: beide Themes, 16 Karten, Dialog und Gewinnerseite ohne
+  horizontalen Überlauf; Gewinnerseite auch ohne vertikalen Überlauf.
+- Keine JavaScript-Laufzeitfehler und keine fehlenden eingebetteten SVGs
+  in diesen Prüfungen.
 
-Der Browsertest verwendet eine separate Testdarstellung; er ersetzt keinen Vite-Produktionsbuild.
+Testmethode und Einschränkungen:
+Die Browserprüfung verwendet aus den aktuellen TypeScript-/SCSS-Dateien
+abgeleitetes Test-HTML mit eingebetteten SVGs. Sie prüft die tatsächliche
+Spiellogik und UI, ersetzt jedoch keinen Vite-Produktionsbuild und bestätigt
+keine HTTP-Asset-Pfade im fertig gebauten Projekt. Netzwerkzugriffe auf
+npm und Google Fonts waren in der Testumgebung nicht verfügbar; daher
+wurden im Browser Ersatzschriften verwendet.
+
+Noch offen:
+- npm run build (Vite) mit den Projektabhängigkeiten und npm run preview.
+- Visueller Vergleich mit geladenen Originalschriften und Figma.
+- FTP-Upload, Prüfung der veröffentlichten URL und der Asset-Pfade.
+- Weitere Browser-, Geräte-, Tastatur- und Coding-Conventions-Prüfungen.
